@@ -1,118 +1,101 @@
-<!DOCTYPE html>
-<html lang="en"><head>
+ <!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>B.M Beauty Salon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B.M Ideal Beauty Salon</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-html,body{overflow-x:hidden;background:#f7f2ea;color:#123d2e;font-family:Georgia,serif}
-.top{background:#123d2e;color:#e8d9b5;text-align:center;padding:8px;font-size:11px;letter-spacing:2px;font-family:Arial}
-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#fbf8f1;position:sticky;top:0;z-index:5}
-.logo{font-size:24px;letter-spacing:4px}
-nav a{color:#123d2e;text-decoration:none;font-family:Arial;font-size:13px;margin-left:14px}
-.hero{position:relative;overflow:hidden}
-.hero img{width:100%;height:520px;object-fit:cover;animation:zoom 3s ease both}
-@keyframes zoom{from{transform:scale(1.18)}to{transform:scale(1)}}
-.heroText{position:absolute;left:22px;bottom:42px;color:#fff;text-shadow:0 2px 18px #000}
-.heroText small{letter-spacing:3px;color:#e8d9b5;font-family:Arial}
-.heroText h1{font-size:52px;line-height:1.05;margin:10px 0}
-.heroText p{font-family:Arial;max-width:330px;line-height:1.6}
-.btn{background:#c9a45c;color:#123d2e;border:0;padding:14px 24px;font-weight:bold;font-family:Arial;cursor:pointer;margin-top:16px}
-.strip{background:#123d2e;color:#e8d9b5;overflow:hidden;white-space:nowrap;padding:11px 0;font-family:Arial;letter-spacing:2px;font-size:12px}
-.strip div{display:inline-block;animation:move 18s linear infinite}
-@keyframes move{to{transform:translateX(-50%)}}
-section{padding:46px 18px;max-width:1100px;margin:auto}
-h2{font-size:40px;margin-bottom:8px}
-.sub{font-family:Arial;color:#666;margin-bottom:24px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:#fff;overflow:hidden;box-shadow:0 8px 25px #0001}
-.card img{width:100%;height:250px;object-fit:cover;transition:.6s}
-.card:hover img{transform:scale(1.07)}
-.card div{padding:18px}
-.card p{font-family:Arial;color:#666;font-size:14px;margin:7px 0 14px;line-height:1.5}
-.row{display:flex;justify-content:space-between;align-items:center;font-family:Arial}
-.book{background:#123d2e;color:#fff;border:0;padding:11px 18px;cursor:pointer;font-weight:bold}
-.reveal{opacity:0;transform:translateY(35px);transition:.8s}
-.reveal.show{opacity:1;transform:none}
-.big{position:relative}
-.big img{width:100%;height:430px;object-fit:cover}
-.big h2{position:absolute;left:22px;bottom:28px;color:#fff;text-shadow:0 2px 16px #000}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gallery img{width:100%;height:220px;object-fit:cover}
-.drawer{position:fixed;right:-105%;top:0;width:min(390px,92%);height:100%;background:#fff;z-index:20;padding:24px;transition:.45s;overflow:auto;box-shadow:-10px 0 35px #0003;font-family:Arial}
-.drawer.open{right:0}
-.close{float:right;font-size:26px;background:none;border:0;cursor:pointer}
-label{display:block;color:#123d2e;font-weight:bold;margin:20px 0 7px}
-select,input{width:100%;padding:14px;border:1px solid #ccc;font-size:16px;background:#fff}
-#total{font-size:23px;color:#123d2e;font-weight:bold;margin:20px 0}
-.wa{width:100%;background:#25D366;color:#fff;border:0;padding:16px;font-size:16px;font-weight:bold;cursor:pointer}
-.float{position:fixed;right:18px;bottom:18px;background:#25D366;color:#fff;text-decoration:none;padding:15px 19px;border-radius:40px;font-family:Arial;font-weight:bold;z-index:9;box-shadow:0 8px 22px #0004}
-footer{background:#123d2e;color:#e8d9b5;text-align:center;padding:34px 18px;font-family:Arial;line-height:1.8}
-</style></head><body>
-<div class="top">BRIDAL • MEHNDI • HAIR • SKIN CARE</div>
-<nav><div class="logo">B.M</div><div><a href="#services">SERVICES</a><a href="#gallery">GALLERY</a><a href="#" onclick="openBox();return false">BOOK</a></div></nav>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff5f8;color:#333}
+header{background:#d63384;color:#fff;text-align:center;padding:18px;position:sticky;top:0;z-index:10}
+header h1{font-size:28px}
+.hero{position:relative;text-align:center}
+.hero img{width:100%;max-height:560px;object-fit:cover;display:block;cursor:pointer}
+.hero-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(0,0,0,.35);color:#fff;padding:20px}
+.hero-text h2{font-size:38px;animation:fadeUp 1s ease}
+.hero-text p{margin:10px 0 18px;animation:fadeUp 1.3s ease}
+.btn{background:#25D366;color:#fff;padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:bold;animation:pulse 1.6s infinite}
+section{padding:35px 18px;max-width:1100px;margin:auto}
+h2.title{text-align:center;color:#d63384;margin-bottom:22px;font-size:30px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.gallery img{width:100%;height:220px;object-fit:cover;border-radius:16px;cursor:pointer;transition:.35s;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.gallery img:hover{transform:scale(1.05) rotate(-1deg)}
+.gallery img:active{transform:scale(.96)}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;text-align:center}
+.card{background:#fff;padding:22px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.08);font-weight:bold;color:#d63384}
+footer{background:#222;color:#fff;text-align:center;padding:22px}
+.whatsapp{position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:20;animation:pulse 1.6s infinite}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;justify-content:center;align-items:center;padding:18px}
+#lightbox img{max-width:94%;max-height:88%;border-radius:18px;animation:popFlip .55s ease}
+#close{position:absolute;top:18px;right:24px;color:#fff;font-size:38px;cursor:pointer}
+@keyframes popFlip{0%{transform:scale(.4) rotateY(90deg);opacity:0}60%{transform:scale(1.05) rotateY(-8deg);opacity:1}100%{transform:scale(1) rotateY(0)}}
+@keyframes fadeUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+</style>
+</head>
+<body>
+
+<header><h1>B.M Ideal Beauty Salon</h1></header>
 
 <div class="hero">
-<img src="Hero-Image3.png">
-<div class="heroText"><small>B.M BEAUTY SALON</small><h1>Live in<br>Beauty.</h1><p>Bridal makeup, mehndi, hair aur skin care, aap ke khaas din ke liye.</p><button class="btn" onclick="openBox()">BOOK APPOINTMENT</button></div>
+<img src="pic6.jpg" onclick="openPic(this.src)" alt="Bridal Makeup">
+<div class="hero-text">
+<h2>Khubsurti Ka Ideal Naam</h2>
+<p>Bridal Makeup, Party Makeup, Hair aur Facial</p>
+<a class="btn" href="https://wa.me/923019485263" target="_blank">WhatsApp Par Booking Karen</a>
+</div>
 </div>
 
-<div class="strip"><div>BRIDAL MAKEUP ✦ MEHNDI ✦ PARTY MAKEUP ✦ HAIR STYLING ✦ FACIAL ✦ BRIDAL MAKEUP ✦ MEHNDI ✦ PARTY MAKEUP ✦ HAIR STYLING ✦ FACIAL ✦&nbsp;</div></div>
-
-<section id="services">
-<h2 class="reveal">Our Services</h2>
-<p class="sub reveal">Service chunein, price sath nazar aye gi.</p>
-<div class="cards">
-<div class="card reveal"><img src="bridal-2.webp"><div><h3>Bridal Makeup</h3><p>Complete bridal look, dulhan ke khaas din ke liye.</p><div class="row"><b>Rs. 15,000</b><button class="book" onclick="choose('Bridal Makeup|15000')">BOOK</button></div></div></div>
-<div class="card reveal"><img src="IMG-20261229-WA0002.jpg"><div><h3>Party Makeup</h3><p>Shadi aur function ke liye soft glam look.</p><div class="row"><b>Rs. 3,500</b><button class="book" onclick="choose('Party Makeup|3500')">BOOK</button></div></div></div>
-<div class="card reveal"><img src="IMG-20261229-WA0004.jpg"><div><h3>Mehndi</h3><p>Dulhan aur mehmanon ke liye khoobsurat mehndi.</p><div class="row"><b>Rs. 1,000</b><button class="book" onclick="choose('Mehndi|1000')">BOOK</button></div></div></div>
-<div class="card reveal"><img src="Best-Hair-Salon-in-Islamabad-Pakistan.jpg"><div><h3>Hair Cutting & Styling</h3><p>Cutting, styling aur hair care.</p><div class="row"><b>Rs. 1,500</b><button class="book" onclick="choose('Hair Cutting|1500')">BOOK</button></div></div></div>
-<div class="card reveal"><img src="IMG-20261229-WA0006.jpg"><div><h3>Facial & Skin Care</h3><p>Glow facial aur skin care treatment.</p><div class="row"><b>Rs. 2,500</b><button class="book" onclick="choose('Facial|2500')">BOOK</button></div></div></div>
-<div class="card reveal"><img src="salon-interior-BdFSjN4p.jpg"><div><h3>Complete Bridal Package</h3><p>Makeup, mehndi, hair aur facial, sab ek sath.</p><div class="row"><b>Rs. 22,000</b><button class="book" onclick="choose('Bridal Package|22000')">BOOK</button></div></div></div>
+<section>
+<h2 class="title">Hamari Services</h2>
+<div class="services">
+<div class="card">Bridal Makeup</div>
+<div class="card">Party Makeup</div>
+<div class="card">Hair Cutting</div>
+<div class="card">Hair Curling</div>
+<div class="card">Facial / Skin Polish</div>
+<div class="card">Eyelash</div>
 </div>
 </section>
 
-<div class="big reveal"><img src="salon-interior-BdFSjN4p.jpg"><h2>Look Beautiful.<br>Feel Beautiful.</h2></div>
-
-<section id="gallery"><h2 class="reveal">Gallery</h2><p class="sub">Hamara kaam dekhein.</p>
+<section>
+<h2 class="title">Gallery</h2>
+<p style="text-align:center;margin-bottom:16px">Kisi bhi tasveer par click ya tap karen</p>
 <div class="gallery">
-<img class="reveal" src="Hero-Image3.png"><img class="reveal" src="bridal-2.webp">
-<img class="reveal" src="IMG-20261229-WA0002.jpg"><img class="reveal" src="IMG-20261229-WA0004.jpg">
-<img class="reveal" src="IMG-20261229-WA0006.jpg"><img class="reveal" src="Best-Hair-Salon-in-Islamabad-Pakistan.jpg">
-</div></section>
+<img src="pic1.jpg" onclick="openPic(this.src)">
+<img src="pic2.jpg" onclick="openPic(this.src)">
+<img src="pic3.jpg" onclick="openPic(this.src)">
+<img src="pic4.jpg" onclick="openPic(this.src)">
+<img src="pic5.jpg" onclick="openPic(this.src)">
+<img src="pic6.jpg" onclick="openPic(this.src)">
+<img src="pic7.jpg" onclick="openPic(this.src)">
+<img src="pic8.jpg" onclick="openPic(this.src)">
+<img src="pic9.jpg" onclick="openPic(this.src)">
+<img src="pic10.jpg" onclick="openPic(this.src)">
+</div>
+</section>
 
-<footer><h3>B.M BEAUTY SALON</h3>Roz 11am se 9pm<br>Call / WhatsApp: +92 301 9485263</footer>
+<footer>
+<p><b>B.M Ideal Beauty Salon</b></p>
+<p>Booking: +92 301 9485263</p>
+</footer>
 
-<div class="drawer" id="box">
-<button class="close" onclick="closeBox()">×</button>
-<h2 style="font-size:30px">Booking</h2>
-<label>Service chunein</label>
-<select id="service" onchange="showPrice()">
-<option value="Bridal Makeup|15000">Bridal Makeup</option>
-<option value="Party Makeup|3500">Party Makeup</option>
-<option value="Mehndi|1000">Mehndi</option>
-<option value="Hair Cutting|1500">Hair Cutting & Styling</option>
-<option value="Facial|2500">Facial & Skin Care</option>
-<option value="Bridal Package|22000">Complete Bridal Package</option>
-</select>
-<div id="total">Total: Rs. 15,000</div>
-<label>Date chunein</label><input type="date" id="date">
-<label>Time chunein</label><input type="time" id="time">
-<label>Aap ka naam</label><input id="name" placeholder="Naam likhein">
-<br><button class="wa" onclick="book()">WhatsApp pe Booking Bhejein</button>
+<a class="whatsapp" href="https://wa.me/923019485263" target="_blank">WhatsApp</a>
+
+<div id="lightbox" onclick="closePic()">
+<span id="close">&times;</span>
+<img id="bigPic">
 </div>
 
-<a class="float" href="https://wa.me/923019485263">WhatsApp</a>
-
 <script>
-let box=document.getElementById('box');
-function openBox(){box.classList.add('open')}
-function closeBox(){box.classList.remove('open')}
-function choose(v){document.getElementById('service').value=v;showPrice();openBox()}
-function showPrice(){let p=document.getElementById('service').value.split('|')[1];document.getElementById('total').innerText='Total: Rs. '+Number(p).toLocaleString()}
-function book(){let s=document.getElementById('service').value.split('|'),d=document.getElementById('date').value,t=document.getElementById('time').value,n=document.getElementById('name').value;if(!d||!t){alert('Pehle date aur time chunein');return}window.open('https://wa.me/923019485263?text='+encodeURIComponent('Assalam o Alaikum, mujhe B.M Beauty Salon me booking karni hai.\nNaam: '+n+'\nService: '+s[0]+'\nPrice: Rs. '+Number(s[1]).toLocaleString()+'\nDate: '+d+'\nTime: '+t))}
-let io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('show')}));
-document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
+function openPic(src){
+  document.getElementById('bigPic').src = src;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+function closePic(){
+  document.getElementById('lightbox').style.display = 'none';
+}
 </script>
-</body></html>
+
+</body>
+</html>
