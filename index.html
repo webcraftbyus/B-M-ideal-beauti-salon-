@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -6,59 +6,104 @@
 <title>B.M Ideal Beauty Salon</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#fff5f8;color:#333}
-header{background:#d63384;color:#fff;text-align:center;padding:18px;position:sticky;top:0;z-index:10}
-.hero{position:relative;text-align:center;background:#000}
-.hero img{width:100%;max-height:560px;object-fit:cover;display:block;cursor:pointer}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#fff5f8,#ffe4ef);color:#333;overflow-x:hidden}
+header{background:linear-gradient(90deg,#d63384,#ff6fae);color:#fff;text-align:center;padding:18px;position:sticky;top:0;z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+header h1{animation:zoomIn 1s ease}
+.hero{position:relative;text-align:center;background:#000;overflow:hidden}
+.hero img{width:100%;max-height:560px;object-fit:cover;display:block;cursor:pointer;animation:slowZoom 8s ease-in-out infinite alternate}
 .hero-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(0,0,0,.35);color:#fff;padding:20px}
-.hero-text h2{font-size:36px;animation:fadeUp 1s ease}
-.btn{background:#25D366;color:#fff;padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:16px;animation:pulse 1.6s infinite}
-section{padding:35px 18px;max-width:1100px;margin:auto}
-h2.title{text-align:center;color:#d63384;margin-bottom:20px;font-size:30px}
+.hero-text h2{font-size:38px;animation:fadeUp 1s ease;text-shadow:0 3px 12px #000}
+.hero-text p{margin-top:10px;font-size:18px;animation:fadeUp 1.4s ease}
+section{padding:38px 18px;max-width:1100px;margin:auto}
+h2.title{text-align:center;color:#d63384;margin-bottom:22px;font-size:30px}
+.reveal{opacity:0;transform:translateY(40px);transition:.8s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
 .gallery img{width:100%;height:220px;object-fit:cover;border-radius:16px;cursor:pointer;transition:.35s;box-shadow:0 4px 14px rgba(0,0,0,.15);animation:fadeUp .7s ease}
-.gallery img:hover{transform:scale(1.05) rotate(-1deg)}
-.gallery img:active{transform:scale(.95)}
+.gallery img:hover{transform:scale(1.07) rotate(-1.5deg)}
+.gallery img:active{transform:scale(.94)}
 .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;text-align:center}
-.card{background:#fff;padding:22px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.08);font-weight:bold;color:#d63384}
-footer{background:#222;color:#fff;text-align:center;padding:22px}
-.whatsapp{position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:20;animation:pulse 1.6s infinite}
+.card{background:#fff;padding:24px 12px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.08);font-weight:bold;color:#d63384;transition:.3s;cursor:pointer;animation:floaty 3s ease-in-out infinite}
+.card:nth-child(2n){animation-delay:.5s}
+.card:hover{transform:translateY(-8px) scale(1.04);background:#d63384;color:#fff}
+.card span{display:block;margin-top:8px;color:#555;font-size:15px}
+.card:hover span{color:#fff}
+.dashboard{background:#fff;border-radius:22px;padding:26px 20px;box-shadow:0 10px 30px rgba(214,51,132,.22);max-width:560px;margin:auto}
+.dashboard label{font-weight:bold;color:#d63384;display:block;margin:16px 0 7px}
+.dashboard input,.dashboard select{width:100%;padding:14px;border:2px solid #ffc2da;border-radius:12px;font-size:16px;outline:none;transition:.3s;background:#fff8fb}
+.dashboard input:focus,.dashboard select:focus{border-color:#d63384;transform:scale(1.02)}
+.price-box{background:linear-gradient(90deg,#d63384,#ff6fae);color:#fff;text-align:center;padding:16px;border-radius:14px;margin-top:20px;font-size:22px;font-weight:bold;animation:pulse 1.8s infinite}
+.book-btn{width:100%;background:#25D366;color:#fff;border:none;padding:16px;border-radius:14px;font-size:18px;font-weight:bold;margin-top:16px;cursor:pointer;transition:.3s}
+.book-btn:hover{transform:scale(1.03)}
+.book-btn:active{transform:scale(.97)}
+footer{background:#222;color:#fff;text-align:center;padding:24px}
+.whatsapp{position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:20;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:pulse 1.6s infinite}
 #lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:50;justify-content:center;align-items:center;padding:18px}
 #lightbox img{max-width:94%;max-height:88%;border-radius:18px;animation:popFlip .55s ease}
 #close{position:absolute;top:16px;right:24px;color:#fff;font-size:40px;cursor:pointer}
 @keyframes popFlip{0%{transform:scale(.4) rotateY(90deg);opacity:0}60%{transform:scale(1.05) rotateY(-8deg);opacity:1}100%{transform:scale(1) rotateY(0)}}
 @keyframes fadeUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes zoomIn{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 </style>
 </head>
 <body>
 <header><h1>B.M Ideal Beauty Salon</h1></header>
 
 <div class="hero">
-<img id="heroPic" src="bridal-2.webp" onclick="openPic(this.src)">
+<img src="bridal-2.webp" onclick="openPic(this.src)">
 <div class="hero-text">
 <h2>Khubsurti Ka Ideal Naam</h2>
 <p>Bridal Makeup, Party Makeup, Hair aur Facial</p>
-<a class="btn" href="https://wa.me/923019485263" target="_blank">WhatsApp Par Booking Karen</a>
 </div>
 </div>
 
-<section>
+<section class="reveal">
 <h2 class="title">Hamari Services</h2>
-<div class="services">
-<div class="card">Bridal Makeup</div>
-<div class="card">Party Makeup</div>
-<div class="card">Hair Cutting</div>
-<div class="card">Hair Curling</div>
-<div class="card">Facial / Skin Polish</div>
-<div class="card">Eyelash</div>
-</div>
+<div class="services" id="serviceCards"></div>
 </section>
 
-<section>
+<section class="reveal">
 <h2 class="title">Gallery</h2>
 <p style="text-align:center;margin-bottom:16px">Kisi bhi tasveer par click ya tap karen</p>
 <div class="gallery" id="gallery"><p>Tasveeren load ho rahi hain...</p></div>
+</section>
+
+<section class="reveal">
+<h2 class="title">Booking Dashboard</h2>
+<div class="dashboard">
+<label>Apna Naam</label>
+<input id="custName" type="text" placeholder="Naam likhen">
+
+<label>Mobile Number</label>
+<input id="custMobile" type="tel" placeholder="03XX XXXXXXX">
+
+<label>Service Select Karen</label>
+<select id="service" onchange="showPrice()"></select>
+
+<label>Day Select Karen</label>
+<select id="day">
+<option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+<option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+</select>
+
+<label>Date Select Karen</label>
+<input id="date" type="date">
+
+<label>Time Select Karen</label>
+<select id="time">
+<option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option>
+<option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option>
+<option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option>
+<option>7:00 PM</option><option>8:00 PM</option>
+</select>
+
+<div class="price-box" id="priceBox">Price: Rs. 0</div>
+<button class="book-btn" onclick="bookNow()">WhatsApp Par Booking Bhejen</button>
+</div>
 </section>
 
 <footer>
@@ -74,13 +119,53 @@ footer{background:#222;color:#fff;text-align:center;padding:22px}
 </div>
 
 <script>
+const services = [
+  {name:'Bridal Makeup', price:25000},
+  {name:'Party Makeup', price:5000},
+  {name:'Hair Cutting', price:1500},
+  {name:'Hair Curling', price:2000},
+  {name:'Facial / Skin Polish', price:3000},
+  {name:'Eyelash', price:1000}
+];
+const select = document.getElementById('service');
+const cards = document.getElementById('serviceCards');
+services.forEach((s,i) => {
+  select.innerHTML += `<option value="${i}">${s.name} - Rs. ${s.price}</option>`;
+  cards.innerHTML += `<div class="card" onclick="pickService(${i})">${s.name}<span>Rs. ${s.price}</span></div>`;
+});
+function showPrice(){
+  const s = services[select.value];
+  document.getElementById('priceBox').textContent = 'Price: Rs. ' + s.price;
+}
+function pickService(i){
+  select.value = i; showPrice();
+  document.querySelector('.dashboard').scrollIntoView({behavior:'smooth'});
+}
+showPrice();
+
+function bookNow(){
+  const name = document.getElementById('custName').value.trim();
+  const mobile = document.getElementById('custMobile').value.trim();
+  const s = services[select.value];
+  const day = document.getElementById('day').value;
+  const date = document.getElementById('date').value;
+  const time = document.getElementById('time').value;
+  if(!name || !mobile){ alert('Pehle naam aur mobile number likhen'); return; }
+  const msg = `Assalam o Alaikum, booking karni hai.%0AName: ${name}%0AMobile: ${mobile}%0AService: ${s.name}%0APrice: Rs. ${s.price}%0ADay: ${day}%0ADate: ${date}%0ATime: ${time}`;
+  window.open('https://wa.me/923019485263?text=' + msg, '_blank');
+}
+
 function openPic(src){
   document.getElementById('bigPic').src = src;
   document.getElementById('lightbox').style.display = 'flex';
 }
-function closePic(){
-  document.getElementById('lightbox').style.display = 'none';
-}
+function closePic(){ document.getElementById('lightbox').style.display = 'none'; }
+
+const observer = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting) e.target.classList.add('show');
+}));
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
 fetch('https://api.github.com/repos/webcraftbyus/B-M-ideal-beauti-salon-/contents/')
 .then(r => r.json())
 .then(files => {
@@ -93,7 +178,6 @@ fetch('https://api.github.com/repos/webcraftbyus/B-M-ideal-beauti-salon-/content
     img.onclick = () => openPic(img.src);
     box.appendChild(img);
   });
-  if(pics.length === 0) box.innerHTML = 'Koi tasveer nahi mili';
 })
 .catch(() => {
   document.getElementById('gallery').innerHTML = 'Tasveeren load nahi huin, page refresh karen';
