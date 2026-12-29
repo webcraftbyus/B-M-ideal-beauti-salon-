@@ -7,52 +7,47 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 html{scroll-behavior:smooth}
-body{background:linear-gradient(180deg,#fff5f8,#ffe4ef);color:#333;overflow-x:hidden}
+body{background:#fff5f8;color:#333}
 header{background:linear-gradient(90deg,#d63384,#ff6fae);color:#fff;text-align:center;padding:18px;position:sticky;top:0;z-index:10}
-header h1{animation:zoomIn 1s ease}
-.hero{position:relative;text-align:center;background:#000;overflow:hidden;height:520px}
-.hero img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;animation:heroZoom 3s ease-in-out infinite alternate}
+.hero{position:relative;text-align:center;background:#000;overflow:hidden}
+.hero img{width:100%;max-height:560px;object-fit:cover;display:block;cursor:pointer;transition:transform .5s ease}
+.hero img:hover{transform:scale(1.04)}
 .hero-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(0,0,0,.35);color:#fff;padding:20px;pointer-events:none}
-.hero-text h2{font-size:38px;animation:fadeUp 1s ease;text-shadow:0 3px 12px #000}
-.hero-text p{margin-top:10px;font-size:18px;animation:fadeUp 1.4s ease}
+.hero-text h2{font-size:38px;text-shadow:0 3px 12px #000}
+.hero-text p{margin-top:10px;font-size:18px}
 section{padding:38px 18px;max-width:1100px;margin:auto}
-h2.title{text-align:center;color:#d63384;margin-bottom:22px;font-size:30px;animation:pulse 2s infinite}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
-.gallery img{width:100%;height:220px;object-fit:cover;border-radius:16px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.2);animation:picDance 2.4s ease-in-out infinite}
-.gallery img:nth-child(2n){animation-delay:.4s}
-.gallery img:nth-child(3n){animation-delay:.8s}
-.gallery img:hover{animation-play-state:paused;transform:scale(1.1) rotate(-2deg)}
-.gallery img:active{transform:scale(.92) rotate(3deg)}
+h2.title{text-align:center;color:#d63384;margin-bottom:22px;font-size:30px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.gallery img{width:100%;height:220px;object-fit:cover;border-radius:16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);transition:transform .35s ease,box-shadow .35s ease}
+.gallery img:hover{transform:scale(1.07) rotate(-1deg);box-shadow:0 10px 24px rgba(214,51,132,.35)}
+.gallery img:active{transform:scale(.94)}
 .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;text-align:center}
-.card{background:#fff;padding:24px 12px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.08);font-weight:bold;color:#d63384;cursor:pointer;animation:floaty 2.6s ease-in-out infinite}
-.card:nth-child(2n){animation-delay:.5s}
+.card{background:#fff;padding:24px 12px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.08);font-weight:bold;color:#d63384;cursor:pointer;transition:.3s}
+.card:hover{transform:translateY(-5px);background:#d63384;color:#fff}
 .card span{display:block;margin-top:8px;color:#555;font-size:15px}
-.dashboard{background:#fff;border-radius:22px;padding:26px 20px;box-shadow:0 10px 30px rgba(214,51,132,.22);max-width:560px;margin:auto;animation:fadeUp 1s ease}
+.card:hover span{color:#fff}
+.dashboard{background:#fff;border-radius:22px;padding:26px 20px;box-shadow:0 10px 30px rgba(214,51,132,.18);max-width:560px;margin:auto}
 .dashboard label{font-weight:bold;color:#d63384;display:block;margin:16px 0 7px}
 .dashboard input,.dashboard select{width:100%;padding:14px;border:2px solid #ffc2da;border-radius:12px;font-size:16px;outline:none;background:#fff8fb}
-.dashboard input:focus,.dashboard select:focus{border-color:#d63384;transform:scale(1.02)}
-.price-box{background:linear-gradient(90deg,#d63384,#ff6fae);color:#fff;text-align:center;padding:16px;border-radius:14px;margin-top:20px;font-size:22px;font-weight:bold;animation:pulse 1.6s infinite}
-.book-btn{width:100%;background:#25D366;color:#fff;border:none;padding:16px;border-radius:14px;font-size:18px;font-weight:bold;margin-top:16px;cursor:pointer}
+.dashboard input:focus,.dashboard select:focus{border-color:#d63384}
+.price-box{background:linear-gradient(90deg,#d63384,#ff6fae);color:#fff;text-align:center;padding:16px;border-radius:14px;margin-top:20px;font-size:22px;font-weight:bold}
+.book-btn{width:100%;background:#25D366;color:#fff;border:none;padding:16px;border-radius:14px;font-size:18px;font-weight:bold;margin-top:16px;cursor:pointer;transition:.3s}
+.book-btn:hover{transform:scale(1.02)}
+.book-btn:active{transform:scale(.97)}
 footer{background:#222;color:#fff;text-align:center;padding:24px}
-.whatsapp{position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:20;animation:bounceBtn 1.4s infinite}
+.whatsapp{position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:20;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:.3s}
+.whatsapp:hover{transform:scale(1.07)}
 #lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;justify-content:center;align-items:center;padding:18px}
-#lightbox img{max-width:94%;max-height:88%;border-radius:18px;animation:popFlip .6s ease}
+#lightbox img{max-width:94%;max-height:88%;border-radius:18px;animation:popFlip .5s ease}
 #close{position:absolute;top:16px;right:24px;color:#fff;font-size:42px;cursor:pointer}
-@keyframes picDance{0%,100%{transform:translateY(0) scale(1) rotate(0)}50%{transform:translateY(-10px) scale(1.04) rotate(1.5deg)}}
-@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.15)}}
-@keyframes popFlip{0%{transform:scale(.3) rotateY(180deg);opacity:0}60%{transform:scale(1.08) rotateY(-10deg);opacity:1}100%{transform:scale(1) rotateY(0)}}
-@keyframes fadeUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
-@keyframes zoomIn{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-@keyframes bounceBtn{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.06)}}
+@keyframes popFlip{0%{transform:scale(.5) rotateY(90deg);opacity:0}60%{transform:scale(1.05) rotateY(-8deg);opacity:1}100%{transform:scale(1) rotateY(0)}}
 </style>
 </head>
 <body>
 <header><h1>B.M Ideal Beauty Salon</h1></header>
 
 <div class="hero">
-<img id="heroPic" src="bridal-2.webp" onclick="openPic(this.src)">
+<img src="bridal-2.webp" onclick="openPic(this.src)">
 <div class="hero-text">
 <h2>Khubsurti Ka Ideal Naam</h2>
 <p>Bridal Makeup, Party Makeup, Hair aur Facial</p>
@@ -66,7 +61,7 @@ footer{background:#222;color:#fff;text-align:center;padding:24px}
 
 <section>
 <h2 class="title">Gallery</h2>
-<p style="text-align:center;margin-bottom:18px">Kisi bhi tasveer par click ya tap karen</p>
+<p style="text-align:center;margin-bottom:16px">Kisi bhi tasveer par click ya tap karen</p>
 <div class="gallery" id="gallery"><p>Tasveeren load ho rahi hain...</p></div>
 </section>
 
@@ -145,28 +140,18 @@ big.style.animation='';
 document.getElementById('lightbox').style.display='flex';
 }
 function closePic(){document.getElementById('lightbox').style.display='none';}
-
 fetch('https://api.github.com/repos/webcraftbyus/B-M-ideal-beauti-salon-/contents/')
 .then(r=>r.json())
 .then(files=>{
 const pics=files.filter(f=>/\.(jpg|jpeg|png|webp)$/i.test(f.name));
 const box=document.getElementById('gallery');
 box.innerHTML='';
-const urls=[];
 pics.forEach(f=>{
-const url=encodeURI(f.name);
-urls.push(url);
 const img=document.createElement('img');
-img.src=url;
+img.src=encodeURI(f.name);
 img.onclick=()=>openPic(img.src);
 box.appendChild(img);
 });
-let i=0;
-setInterval(()=>{
-if(urls.length===0)return;
-i=(i+1)%urls.length;
-document.getElementById('heroPic').src=urls[i];
-},3000);
 })
 .catch(()=>{
 document.getElementById('gallery').innerHTML='Tasveeren load nahi huin, page refresh karen';
