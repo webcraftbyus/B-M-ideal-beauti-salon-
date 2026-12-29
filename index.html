@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -35,7 +35,6 @@ h2.title{text-align:center;color:#d63384;margin-bottom:22px;font-size:30px}
 .dashboard input:focus,.dashboard select:focus{border-color:#d63384;transform:scale(1.02)}
 .price-box{background:linear-gradient(90deg,#d63384,#ff6fae);color:#fff;text-align:center;padding:16px;border-radius:14px;margin-top:20px;font-size:22px;font-weight:bold;animation:pulse 1.8s infinite}
 .book-btn{width:100%;background:#25D366;color:#fff;border:none;padding:16px;border-radius:14px;font-size:18px;font-weight:bold;margin-top:16px;cursor:pointer;transition:.3s}
-.book-btn:hover{transform:scale(1.03)}
 .book-btn:active{transform:scale(.97)}
 footer{background:#222;color:#fff;text-align:center;padding:24px}
 .whatsapp{position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:20;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:pulse 1.6s infinite}
@@ -77,22 +76,17 @@ footer{background:#222;color:#fff;text-align:center;padding:24px}
 <div class="dashboard">
 <label>Apna Naam</label>
 <input id="custName" type="text" placeholder="Naam likhen">
-
 <label>Mobile Number</label>
 <input id="custMobile" type="tel" placeholder="03XX XXXXXXX">
-
 <label>Service Select Karen</label>
 <select id="service" onchange="showPrice()"></select>
-
 <label>Day Select Karen</label>
 <select id="day">
 <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
 <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
 </select>
-
 <label>Date Select Karen</label>
 <input id="date" type="date">
-
 <label>Time Select Karen</label>
 <select id="time">
 <option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option>
@@ -100,7 +94,6 @@ footer{background:#222;color:#fff;text-align:center;padding:24px}
 <option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option>
 <option>7:00 PM</option><option>8:00 PM</option>
 </select>
-
 <div class="price-box" id="priceBox">Price: Rs. 0</div>
 <button class="book-btn" onclick="bookNow()">WhatsApp Par Booking Bhejen</button>
 </div>
@@ -119,68 +112,63 @@ footer{background:#222;color:#fff;text-align:center;padding:24px}
 </div>
 
 <script>
-const services = [
-  {name:'Bridal Makeup', price:25000},
-  {name:'Party Makeup', price:5000},
-  {name:'Hair Cutting', price:1500},
-  {name:'Hair Curling', price:2000},
-  {name:'Facial / Skin Polish', price:3000},
-  {name:'Eyelash', price:1000}
+const services=[
+{name:'Bridal Makeup',price:25000},
+{name:'Party Makeup',price:5000},
+{name:'Hair Cutting',price:1500},
+{name:'Hair Curling',price:2000},
+{name:'Facial / Skin Polish',price:3000},
+{name:'Eyelash',price:1000}
 ];
-const select = document.getElementById('service');
-const cards = document.getElementById('serviceCards');
-services.forEach((s,i) => {
-  select.innerHTML += `<option value="${i}">${s.name} - Rs. ${s.price}</option>`;
-  cards.innerHTML += `<div class="card" onclick="pickService(${i})">${s.name}<span>Rs. ${s.price}</span></div>`;
+const select=document.getElementById('service');
+const cards=document.getElementById('serviceCards');
+services.forEach((s,i)=>{
+select.innerHTML+=`<option value="${i}">${s.name} - Rs. ${s.price}</option>`;
+cards.innerHTML+=`<div class="card" onclick="pickService(${i})">${s.name}<span>Rs. ${s.price}</span></div>`;
 });
 function showPrice(){
-  const s = services[select.value];
-  document.getElementById('priceBox').textContent = 'Price: Rs. ' + s.price;
+document.getElementById('priceBox').textContent='Price: Rs. '+services[select.value].price;
 }
 function pickService(i){
-  select.value = i; showPrice();
-  document.querySelector('.dashboard').scrollIntoView({behavior:'smooth'});
+select.value=i;showPrice();
+document.querySelector('.dashboard').scrollIntoView({behavior:'smooth'});
 }
 showPrice();
-
 function bookNow(){
-  const name = document.getElementById('custName').value.trim();
-  const mobile = document.getElementById('custMobile').value.trim();
-  const s = services[select.value];
-  const day = document.getElementById('day').value;
-  const date = document.getElementById('date').value;
-  const time = document.getElementById('time').value;
-  if(!name || !mobile){ alert('Pehle naam aur mobile number likhen'); return; }
-  const msg = `Assalam o Alaikum, booking karni hai.%0AName: ${name}%0AMobile: ${mobile}%0AService: ${s.name}%0APrice: Rs. ${s.price}%0ADay: ${day}%0ADate: ${date}%0ATime: ${time}`;
-  window.open('https://wa.me/923019485263?text=' + msg, '_blank');
+const name=document.getElementById('custName').value.trim();
+const mobile=document.getElementById('custMobile').value.trim();
+const s=services[select.value];
+const day=document.getElementById('day').value;
+const date=document.getElementById('date').value;
+const time=document.getElementById('time').value;
+if(!name||!mobile){alert('Pehle naam aur mobile number likhen');return;}
+const msg=`Assalam o Alaikum, booking karni hai.%0AName: ${name}%0AMobile: ${mobile}%0AService: ${s.name}%0APrice: Rs. ${s.price}%0ADay: ${day}%0ADate: ${date}%0ATime: ${time}`;
+window.open('https://wa.me/923019485263?text='+msg,'_blank');
 }
-
 function openPic(src){
-  document.getElementById('bigPic').src = src;
-  document.getElementById('lightbox').style.display = 'flex';
+document.getElementById('bigPic').src=src;
+document.getElementById('lightbox').style.display='flex';
 }
-function closePic(){ document.getElementById('lightbox').style.display = 'none'; }
-
-const observer = new IntersectionObserver(es => es.forEach(e => {
-  if(e.isIntersecting) e.target.classList.add('show');
+function closePic(){document.getElementById('lightbox').style.display='none';}
+const observer=new IntersectionObserver(es=>es.forEach(e=>{
+if(e.isIntersecting)e.target.classList.add('show');
 }));
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 fetch('https://api.github.com/repos/webcraftbyus/B-M-ideal-beauti-salon-/contents/')
-.then(r => r.json())
-.then(files => {
-  const pics = files.filter(f => /\.(jpg|jpeg|png|webp)$/i.test(f.name));
-  const box = document.getElementById('gallery');
-  box.innerHTML = '';
-  pics.forEach(f => {
-    const img = document.createElement('img');
-    img.src = encodeURI(f.name);
-    img.onclick = () => openPic(img.src);
-    box.appendChild(img);
-  });
+.then(r=>r.json())
+.then(files=>{
+const pics=files.filter(f=>/\.(jpg|jpeg|png|webp)$/i.test(f.name));
+const box=document.getElementById('gallery');
+box.innerHTML='';
+pics.forEach(f=>{
+const img=document.createElement('img');
+img.src=encodeURI(f.name);
+img.onclick=()=>openPic(img.src);
+box.appendChild(img);
+});
 })
-.catch(() => {
-  document.getElementById('gallery').innerHTML = 'Tasveeren load nahi huin, page refresh karen';
+.catch(()=>{
+document.getElementById('gallery').innerHTML='Tasveeren load nahi huin, page refresh karen';
 });
 </script>
 </body>
