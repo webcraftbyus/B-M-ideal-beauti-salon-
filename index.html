@@ -8,37 +8,34 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#fff5f8;color:#333}
 header{background:#d63384;color:#fff;text-align:center;padding:18px;position:sticky;top:0;z-index:10}
-header h1{font-size:28px}
-.hero{position:relative;text-align:center}
+.hero{position:relative;text-align:center;background:#000}
 .hero img{width:100%;max-height:560px;object-fit:cover;display:block;cursor:pointer}
 .hero-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(0,0,0,.35);color:#fff;padding:20px}
-.hero-text h2{font-size:38px;animation:fadeUp 1s ease}
-.hero-text p{margin:10px 0 18px;animation:fadeUp 1.3s ease}
-.btn{background:#25D366;color:#fff;padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:bold;animation:pulse 1.6s infinite}
+.hero-text h2{font-size:36px;animation:fadeUp 1s ease}
+.btn{background:#25D366;color:#fff;padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:16px;animation:pulse 1.6s infinite}
 section{padding:35px 18px;max-width:1100px;margin:auto}
-h2.title{text-align:center;color:#d63384;margin-bottom:22px;font-size:30px}
+h2.title{text-align:center;color:#d63384;margin-bottom:20px;font-size:30px}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
-.gallery img{width:100%;height:220px;object-fit:cover;border-radius:16px;cursor:pointer;transition:.35s;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.gallery img{width:100%;height:220px;object-fit:cover;border-radius:16px;cursor:pointer;transition:.35s;box-shadow:0 4px 14px rgba(0,0,0,.15);animation:fadeUp .7s ease}
 .gallery img:hover{transform:scale(1.05) rotate(-1deg)}
-.gallery img:active{transform:scale(.96)}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;text-align:center}
+.gallery img:active{transform:scale(.95)}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;text-align:center}
 .card{background:#fff;padding:22px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.08);font-weight:bold;color:#d63384}
 footer{background:#222;color:#fff;text-align:center;padding:22px}
 .whatsapp{position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:20;animation:pulse 1.6s infinite}
-#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;justify-content:center;align-items:center;padding:18px}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:50;justify-content:center;align-items:center;padding:18px}
 #lightbox img{max-width:94%;max-height:88%;border-radius:18px;animation:popFlip .55s ease}
-#close{position:absolute;top:18px;right:24px;color:#fff;font-size:38px;cursor:pointer}
+#close{position:absolute;top:16px;right:24px;color:#fff;font-size:40px;cursor:pointer}
 @keyframes popFlip{0%{transform:scale(.4) rotateY(90deg);opacity:0}60%{transform:scale(1.05) rotateY(-8deg);opacity:1}100%{transform:scale(1) rotateY(0)}}
 @keyframes fadeUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 </style>
 </head>
 <body>
-
 <header><h1>B.M Ideal Beauty Salon</h1></header>
 
 <div class="hero">
-<img src="pic6.jpg" onclick="openPic(this.src)" alt="Bridal Makeup">
+<img id="heroPic" src="bridal-2.webp" onclick="openPic(this.src)">
 <div class="hero-text">
 <h2>Khubsurti Ka Ideal Naam</h2>
 <p>Bridal Makeup, Party Makeup, Hair aur Facial</p>
@@ -61,18 +58,7 @@ footer{background:#222;color:#fff;text-align:center;padding:22px}
 <section>
 <h2 class="title">Gallery</h2>
 <p style="text-align:center;margin-bottom:16px">Kisi bhi tasveer par click ya tap karen</p>
-<div class="gallery">
-<img src="pic1.jpg" onclick="openPic(this.src)">
-<img src="pic2.jpg" onclick="openPic(this.src)">
-<img src="pic3.jpg" onclick="openPic(this.src)">
-<img src="pic4.jpg" onclick="openPic(this.src)">
-<img src="pic5.jpg" onclick="openPic(this.src)">
-<img src="pic6.jpg" onclick="openPic(this.src)">
-<img src="pic7.jpg" onclick="openPic(this.src)">
-<img src="pic8.jpg" onclick="openPic(this.src)">
-<img src="pic9.jpg" onclick="openPic(this.src)">
-<img src="pic10.jpg" onclick="openPic(this.src)">
-</div>
+<div class="gallery" id="gallery"><p>Tasveeren load ho rahi hain...</p></div>
 </section>
 
 <footer>
@@ -95,7 +81,23 @@ function openPic(src){
 function closePic(){
   document.getElementById('lightbox').style.display = 'none';
 }
+fetch('https://api.github.com/repos/webcraftbyus/B-M-ideal-beauti-salon-/contents/')
+.then(r => r.json())
+.then(files => {
+  const pics = files.filter(f => /\.(jpg|jpeg|png|webp)$/i.test(f.name));
+  const box = document.getElementById('gallery');
+  box.innerHTML = '';
+  pics.forEach(f => {
+    const img = document.createElement('img');
+    img.src = encodeURI(f.name);
+    img.onclick = () => openPic(img.src);
+    box.appendChild(img);
+  });
+  if(pics.length === 0) box.innerHTML = 'Koi tasveer nahi mili';
+})
+.catch(() => {
+  document.getElementById('gallery').innerHTML = 'Tasveeren load nahi huin, page refresh karen';
+});
 </script>
-
 </body>
 </html>
